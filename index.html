@@ -11,7 +11,7 @@
 @media (prefers-color-scheme:light){:root:not([data-theme="dark"]){color-scheme:light;--bg:#f5f3ff;--bg2:#ffffff;--glass:rgba(255,255,255,.85);--line:rgba(80,60,160,.15);--text:#1a1740;--muted:#5b5883;--c1:#7c3aed;--c2:#db2777;--c3:#0891b2}}
 :root[data-theme="light"]{color-scheme:light;--bg:#f5f3ff;--bg2:#ffffff;--glass:rgba(255,255,255,.85);--line:rgba(80,60,160,.15);--text:#1a1740;--muted:#5b5883;--c1:#7c3aed;--c2:#db2777;--c3:#0891b2}
 *,*::before,*::after{box-sizing:inherit}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
 body{margin:0;background:var(--bg);color:var(--text);font-family:Poppins,system-ui,sans-serif;line-height:1.7;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
 .wrap{max-width:1060px;margin:0 auto;padding:0 22px;position:relative}
@@ -22,10 +22,13 @@ a{color:inherit;text-decoration:none}
 @keyframes float{50%{transform:translate(40px,-40px) scale(1.1)}}
 main,header,footer{position:relative;z-index:1}
 .nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+.nav .bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;padding-top:10px;padding-bottom:10px;min-height:66px}
 .logo{font-weight:800;font-size:1.15rem}.logo i{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.nav nav{display:flex;gap:22px;align-items:center;font-size:.9rem;color:var(--muted);font-weight:500}
-.nav nav a:hover{color:var(--text)}
+.menu{display:flex;gap:4px;align-items:center;padding:5px;border-radius:999px;background:var(--glass);border:1px solid var(--line);box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.menu a{padding:8px 20px;border-radius:999px;font-size:.9rem;font-weight:600;color:var(--muted);white-space:nowrap;transition:background .25s,color .25s,transform .25s}
+.menu a:hover{color:var(--text);background:var(--line)}
+.menu a.active{background:var(--grad);color:#fff;box-shadow:0 6px 18px rgba(236,72,153,.4)}
+.bar #theme{justify-self:end}
 #theme{border:1px solid var(--line);background:var(--glass);color:var(--text);border-radius:10px;padding:5px 11px;cursor:pointer}
 .hero{padding:110px 0 80px;text-align:center}
 .hi{display:inline-block;padding:6px 16px;border:1px solid var(--line);background:var(--glass);border-radius:999px;font-size:.85rem;color:var(--muted);margin-bottom:22px}
@@ -68,7 +71,7 @@ footer{text-align:center;padding:28px;color:var(--muted);font-size:.85rem;border
 .reveal{will-change:transform,opacity;transform-origin:50% 35%}
 @keyframes pop{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
 .hero .wrap{animation:pop .9s ease both}
-@media (max-width:640px){.nav nav a.h{display:none}.hero{padding:70px 0 50px}}
+@media (max-width:720px){html{scroll-padding-top:118px}.nav .bar{grid-template-columns:1fr auto;row-gap:8px;padding-top:8px;padding-bottom:10px}.menu{grid-column:1/-1;grid-row:2;justify-self:center;max-width:100%;overflow-x:auto;scrollbar-width:none}.menu::-webkit-scrollbar{display:none}.menu a{padding:7px 14px;font-size:.82rem}.hero{padding:70px 0 50px}}
 @media (prefers-reduced-motion:reduce){.blob,.grad{animation:none}.reveal{opacity:1;transform:none}}
 @media print{.blob,.nav,.btn,.wa,#theme{display:none}:root{--bg:#fff;--text:#000;--muted:#333;--glass:#fff;--line:#ccc}.grad,h2 span,.logo i{color:#000;background:none}.reveal{opacity:1!important;transform:none!important}section{padding:18px 0}.hero{padding:20px 0}}
 </style>
@@ -76,19 +79,20 @@ footer{text-align:center;padding:28px;color:var(--muted);font-size:.85rem;border
 <body>
 <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
 
-<header class="nav"><div class="wrap">
+<header class="nav"><div class="wrap bar">
   
-  <nav><a class="h" href="#about">About</a><a class="h" href="#skills">Skills</a><a class="h" href="#experience">Experience</a><a class="h" href="#projects">Projects</a><a href="#contact">Contact</a><button id="theme" aria-label="Toggle theme">◐</button></nav>
+  <nav class="menu" aria-label="Main menu"><a href="#about">About</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#contact">Contact</a></nav>
+  <button id="theme" aria-label="Toggle theme">◐</button>
 </div></header>
 
 <main id="top">
 <div class="hero"><div class="wrap">
   <span class="hi"><b>●</b> Available for work</span>
   <h1>Hi, I’m <span class="grad">Suleman Ahmed</span></h1>
-  <p>I work in accounts and transport management, and I also build websites and Android apps.</p>
+  <p>Full Stack MERN Developer building fast, modern websites and mobile apps.</p>
   <a class="btn pri" href="#projects">View My Work</a>
   <a class="btn sec" href="https://wa.me/923212149775" target="_blank" rel="noopener">WhatsApp Me</a>
-  <div class="chips"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span><span class="chip">React Native</span></div>
+  <div class="chips"><span class="chip">MongoDB</span><span class="chip">Express</span><span class="chip">React</span><span class="chip">Node.js</span></div>
 </div></div>
 
 <section id="about"><div class="wrap reveal">
@@ -173,6 +177,15 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
   addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(zoom)}},{passive:true});
   addEventListener('resize',zoom);zoom();
 }
+var links=[].slice.call(document.querySelectorAll('.menu a'));
+var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'))});
+var spy=function(){
+  var cur=-1,y=innerHeight*.4;
+  secs.forEach(function(sec,i){if(sec&&sec.getBoundingClientRect().top<=y)cur=i});
+  if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)cur=secs.length-1;
+  links.forEach(function(a,i){a.classList.toggle('active',i===cur);if(i===cur&&a.scrollIntoView&&innerWidth<=720){var m=a.parentNode;m.scrollLeft=a.offsetLeft-(m.clientWidth-a.offsetWidth)/2}});
+};
+addEventListener('scroll',spy,{passive:true});addEventListener('resize',spy);spy();
 if(matchMedia('(hover:hover)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
   document.querySelectorAll('.proj').forEach(function(c){
     c.addEventListener('mousemove',function(e){var r=c.getBoundingClientRect();var x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform='perspective(800px) rotateY('+(x*10)+'deg) rotateX('+(-y*10)+'deg) translateZ(6px)'});
